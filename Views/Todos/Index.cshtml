@@ -1,4 +1,4 @@
-﻿@model TodosIndexViewModel
+@model TodosIndexViewModel
 
 @{
     ViewData["Title"] = "Todos";
@@ -7,16 +7,16 @@
 <div class="row justify-content-center">
     <div class="col-md-8">
         <div class="card mb-3">
-            <div class="card-header">New Todo</div>
+            <div class="card-header">New Student Registration</div>
             <div class="card-body">
                 <form asp-action="Create" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
                     <div class="mb-3">
-                        <label asp-for="NewTodo.Description"></label>
+                        <label asp-for="NewTodo.Description">Student Name and Program</label>
                         <input asp-for="NewTodo.Description" class="form-control" />
                         <span asp-validation-for="NewTodo.Description" class="text-danger"></span>
                     </div>
-                    <button type="submit" class="btn btn-primary">Add Todo</button>
+                    <button type="submit" class="btn btn-primary">Register Student</button>
                 </form>
             </div>
         </div>
@@ -24,12 +24,12 @@
         @if (Model.Todos.Count > 0)
         {
             <div class="card">
-                <div class="card-header">Current Todos</div>
+                <div class="card-header">Registered Students</div>
                 <div class="card-body">
                     <table class="table mb-0">
                         <thead>
                             <tr>
-                                <th>Description</th>
+                                <th>Student Name and Program</th>
                                 <th></th>
                             </tr>
                         </thead>
@@ -56,3 +56,6 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+
+
+
